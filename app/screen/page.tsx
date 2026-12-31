@@ -1,0 +1,4 @@
+"use client";
+import {useDB} from "@/lib/store";import {STATUS} from "@/lib/data";
+export default function Screen(){const {db}=useDB();const list=db?.bookings.filter(b=>b.queue&&!b.cancelled&&!b.delivered&&!(b.paid&&b.date!==new Date().toLocaleDateString("en-CA"))).sort((a,b)=>b.status-a.status)??[];
+ return <div className="fixed inset-0 z-40 overflow-auto bg-bg p-6"><h1 className="flow rounded-2xl p-4 text-center text-4xl font-black text-white">لمعان: حالة عربيتك</h1>{!list.length&&<p className="mt-10 text-center text-2xl">لا توجد عربيات في الانتظار</p>}<div className="grid3 mt-6">{list.map(b=><div key={b.id} className={`card rise text-center ${b.status===4?"animate-pulse !border-4 !border-accent":""}`}><p>عربية رقم</p><b className="text-8xl font-black text-accent">{b.id}</b><p className="text-2xl font-bold">{STATUS[b.status]}</p></div>)}</div></div>}
